@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <h2 class="mb-4">
+            📦 Registrar movimiento
+        </h2>
+
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <p class="mb-1">
+                    <strong>Insumo:</strong>
+                    {{ insumo.nombre }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Stock actual:</strong>
+                    {{ insumo.cantidad }} {{ insumo.unidad_medida }}
+                </p>
+
+                <p class="mb-0">
+                    <strong>Stock mínimo:</strong>
+                    {{ insumo.stock_minimo }} {{ insumo.unidad_medida }}
+                </p>
+
+            </div>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+                    Tipo de movimiento
+                </label>
+
+                <select name="tipo"
+                        class="form-select"
+                        required>
+
+                    <option value="">
+                        -- Seleccionar --
+                    </option>
+
+                    <option value="Entrada">
+                        Entrada
+                    </option>
+
+                    <option value="Salida">
+                        Salida
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+                    Cantidad
+                </label>
+
+                <input
+                    type="number"
+                    name="cantidad"
+                    step="0.01"
+                    min="0.01"
+                    class="form-control"
+                    required>
+
+                <div class="form-text">
+                    En una salida no puedes superar el stock disponible.
+                </div>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+                    Motivo
+                </label>
+
+                <input
+                    type="text"
+                    name="motivo"
+                    class="form-control"
+                    placeholder="Ejemplo: Uso en colmena COL-001"
+                    required>
+
+            </div>
+
+
+            <div class="d-flex gap-2">
+
+                <button
+                    type="submit"
+                    class="btn btn-success">
+
+                    Guardar movimiento
+
+                </button>
+
+                <a
+                    href="{% url 'lista_insumos' %}"
+                    class="btn btn-secondary">
+
+                    Cancelar
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

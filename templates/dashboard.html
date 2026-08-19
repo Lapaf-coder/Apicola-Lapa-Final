@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+
+{% block contenido %}
+
+
+<h2>
+    Dashboard Principal
+</h2>
+
+
+<h5 class="fw-normal text-secondary">
+    Bienvenido {{ user.username }}
+</h5>
+
+
+
+<div class="row mt-4 g-3">
+
+
+
+<div class="col-md-3">
+
+<div class="card stat-card shadow-sm p-3 text-center">
+
+<div class="hex-badge miel">🐝</div>
+
+<div class="stat-label">Colmenas Activas</div>
+
+<h2 class="stat-value">{{ colmenas }}</h2>
+
+</div>
+
+</div>
+
+
+
+
+<div class="col-md-3">
+
+<div class="card stat-card shadow-sm p-3 text-center">
+
+<div class="hex-badge hive">🍯</div>
+
+<div class="stat-label">Producción del mes</div>
+
+<h2 class="stat-value">{{ produccion }} kg</h2>
+
+</div>
+
+</div>
+
+
+
+
+<div class="col-md-3">
+
+<div class="card stat-card shadow-sm p-3 text-center">
+
+<div class="hex-badge sage">📦</div>
+
+<div class="stat-label">Inventario</div>
+
+<h2 class="stat-value">{{ inventario }}</h2>
+
+</div>
+
+</div>
+
+
+
+
+<div class="col-md-3">
+
+<div class="card stat-card shadow-sm p-3 text-center">
+
+<div class="hex-badge gold">💰</div>
+
+<div class="stat-label">Ventas</div>
+
+<h2 class="stat-value">S/ {{ ventas }}</h2>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+
+
+<div class="quick-actions mt-5">
+
+    <h5 class="mb-3 text-secondary fw-semibold">Accesos rápidos</h5>
+
+    <div class="row g-3">
+
+        <div class="col-md-3">
+            <a href="{% url 'crear_colmena' %}" class="quick-link">
+                <span class="quick-link-icon">🐝</span>
+                <span>Registrar colmena</span>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="{% url 'crear_produccion' %}" class="quick-link">
+                <span class="quick-link-icon">🍯</span>
+                <span>Registrar cosecha</span>
+            </a>
+        </div>
+
+        {% if user.rol_efectivo != 'Apicultor' %}
+        <div class="col-md-3">
+            <a href="{% url 'crear_venta' %}" class="quick-link">
+                <span class="quick-link-icon">💰</span>
+                <span>Registrar venta</span>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="{% url 'reporte_general' %}" class="quick-link">
+                <span class="quick-link-icon">📊</span>
+                <span>Ver reportes</span>
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+
+{% endblock %}

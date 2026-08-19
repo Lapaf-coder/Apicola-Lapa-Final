@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <h2 class="mb-4">Nueva Venta</h2>
+
+        {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Producción de origen
+                </label>
+
+                <select name="produccion" class="form-select" required>
+                    <option value="">
+                        -- Seleccionar producción --
+                    </option>
+
+                    {% for p in producciones %}
+                    <option value="{{ p.pk }}">
+                        {{ p.colmena.codigo }} -
+                        {{ p.producto }} -
+                        Disponible: {{ p.cantidad }} Kg -
+                        {{ p.fecha }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <div class="form-text">
+                    El producto de la venta se tomará automáticamente
+                    de la producción seleccionada.
+                </div>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Cliente
+                </label>
+
+                <input
+                    type="text"
+                    name="cliente"
+                    class="form-control"
+                    required>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Cantidad a vender (Kg)
+                </label>
+
+                <input
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    name="cantidad"
+                    class="form-control"
+                    required>
+
+                <div class="form-text">
+                    No se puede vender una cantidad mayor
+                    a la producción disponible.
+                </div>
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+                    Precio unitario (S/)
+                </label>
+
+                <input
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    name="precio_unitario"
+                    class="form-control"
+                    required>
+
+            </div>
+
+
+            {% if user.rol_efectivo == 'Administrador' %}
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+                    Vendedor
+                </label>
+
+                <select
+                    name="vendedor"
+                    class="form-select"
+                    required>
+
+                    <option value="">
+                        -- Seleccionar vendedor --
+                    </option>
+
+                    {% for v in vendedores %}
+
+                    <option value="{{ v.pk }}">
+                        {{ v.username }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="d-flex gap-2">
+
+                <button
+                    type="submit"
+                    class="btn btn-success">
+                    Registrar Venta
+                </button>
+
+                <a
+                    href="{% url 'lista_ventas' %}"
+                    class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

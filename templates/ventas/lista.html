@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">💰 Ventas</h2>
+
+    <a href="{% url 'crear_venta' %}" class="btn btn-success">
+        + Nueva Venta
+    </a>
+</div>
+
+<table class="table table-bordered table-striped table-hover">
+
+    <thead class="table-warning">
+        <tr>
+            <th>Producción de origen</th>
+            <th>Producto</th>
+            <th>Cliente</th>
+            <th>Cantidad</th>
+            <th>P. Unitario</th>
+            <th>Total</th>
+            <th>Fecha</th>
+            <th>Vendedor</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for v in ventas %}
+
+        <tr>
+
+            <!-- PRODUCCIÓN RELACIONADA -->
+            <td>
+                {% if v.produccion %}
+
+                    <strong>{{ v.produccion.colmena.codigo }}</strong>
+                    <br>
+
+                    <small class="text-muted">
+                        {{ v.produccion.producto }}
+                        · {{ v.produccion.fecha }}
+                    </small>
+
+                {% else %}
+
+                    <span class="badge bg-secondary">
+                        Sin producción
+                    </span>
+
+                {% endif %}
+            </td>
+
+            <td>
+                {{ v.producto }}
+            </td>
+
+            <td>
+                {{ v.cliente }}
+            </td>
+
+            <td>
+                {{ v.cantidad }}
+            </td>
+
+            <td>
+                S/ {{ v.precio_unitario|floatformat:2 }}
+            </td>
+
+            <td>
+                <strong>
+                    S/ {{ v.total|floatformat:2 }}
+                </strong>
+            </td>
+
+            <td>
+                {{ v.fecha }}
+            </td>
+
+            <td>
+                {{ v.vendedor.username }}
+            </td>
+
+            <td>
+
+                {% if v.estado == 'completada' %}
+
+                    <span class="badge bg-success">
+                        Completada
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-secondary">
+                        Anulada
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {% if v.estado == 'completada' %}
+
+                    <a href="{% url 'anular_venta' v.pk %}"
+                       class="btn btn-sm btn-danger">
+                        Anular
+                    </a>
+
+                {% else %}
+
+                    <span class="badge bg-secondary">
+                        Anulada
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="10"
+                class="text-center text-muted">
+
+                No hay ventas registradas.
+
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <div class="card border-warning shadow">
+
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">Dar de baja Insumo</h5>
+            </div>
+
+            <div class="card-body">
+
+                <p>¿Estás seguro de que deseas dar de baja este insumo?</p>
+
+                <ul class="list-group mb-4">
+
+                    <li class="list-group-item">
+                        <strong>Nombre:</strong>
+                        {{ insumo.nombre }}
+                    </li>
+
+                    <li class="list-group-item">
+                        <strong>Cantidad:</strong>
+                        {{ insumo.cantidad }} {{ insumo.unidad_medida }}
+                    </li>
+
+                    <li class="list-group-item">
+                        <strong>Estado actual:</strong>
+                        {{ insumo.estado }}
+                    </li>
+
+                </ul>
+
+                <div class="alert alert-info">
+                    Este registro no será eliminado de la base de datos.
+                    Su estado cambiará a <strong>Inactivo</strong>.
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="d-flex gap-2">
+
+                        <button type="submit" class="btn btn-warning">
+                            Sí, dar de baja
+                        </button>
+
+                        <a href="{% url 'lista_insumos' %}"
+                           class="btn btn-secondary">
+                            Cancelar
+                        </a>
+
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

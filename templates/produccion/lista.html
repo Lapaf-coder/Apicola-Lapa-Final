@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">🍯 Producción</h2>
+
+    <a href="{% url 'crear_produccion' %}" class="btn btn-success">
+        + Nueva Producción
+    </a>
+</div>
+
+<table class="table table-bordered table-striped table-hover">
+
+    <thead class="table-warning">
+        <tr>
+            <th>Colmena</th>
+            <th>Producto</th>
+            <th>Cantidad (Kg)</th>
+            <th>Fecha</th>
+            <th>Registrado por</th>
+            <th>Observación</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for p in producciones %}
+
+        <tr>
+
+            <td>
+                {{ p.colmena.codigo }}
+            </td>
+
+            <td>
+                {{ p.producto }}
+            </td>
+
+            <td>
+                {{ p.cantidad }}
+            </td>
+
+            <td>
+                {{ p.fecha }}
+            </td>
+
+            <td>
+                {% if p.registrado_por %}
+                    <span class="badge bg-primary">
+                        👤 {{ p.registrado_por.username }}
+                    </span>
+                {% else %}
+                    <span class="text-muted">
+                        Sin registrar
+                    </span>
+                {% endif %}
+            </td>
+
+            <td>
+                {{ p.observacion|default:"—" }}
+            </td>
+
+            <td>
+
+                {% if p.estado == 'Registrada' %}
+
+                    <span class="badge bg-success">
+                        Registrada
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-secondary">
+                        Anulada
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                <a href="{% url 'editar_produccion' p.pk %}"
+                   class="btn btn-sm btn-warning">
+                    Editar
+                </a>
+
+                {% if p.estado == 'Registrada' %}
+
+                    <a href="{% url 'anular_produccion' p.pk %}"
+                       class="btn btn-sm btn-danger">
+                        Anular
+                    </a>
+
+                {% else %}
+
+                    <span class="badge bg-secondary">
+                        Anulada
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="8"
+                class="text-center text-muted">
+
+                No existe producción registrada.
+
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

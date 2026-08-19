@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<h2 class="mb-4">📊 Reportes</h2>
+
+<form method="get" class="row g-2 align-items-end mb-4">
+    <div class="col-auto">
+        <label class="form-label fw-bold">Desde</label>
+        <input type="date" name="fecha_inicio" class="form-control" value="{{ fecha_inicio }}">
+    </div>
+    <div class="col-auto">
+        <label class="form-label fw-bold">Hasta</label>
+        <input type="date" name="fecha_fin" class="form-control" value="{{ fecha_fin }}">
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-warning">Filtrar</button>
+    </div>
+</form>
+
+{% if produccion_total is not None %}
+<div class="card shadow mb-4">
+    <div class="card-header bg-warning">🍯 Producción</div>
+    <div class="card-body">
+        <h4>Total: {{ produccion_total }} Kg</h4>
+        <p class="text-muted">Colmenas activas: {{ colmenas_activas }}</p>
+
+        <table class="table table-sm table-bordered">
+            <thead class="table-light">
+                <tr><th>Producto</th><th>Cantidad (Kg)</th></tr>
+            </thead>
+            <tbody>
+                {% for p in produccion_por_producto %}
+                <tr><td>{{ p.producto }}</td><td>{{ p.total }}</td></tr>
+                {% empty %}
+                <tr><td colspan="2" class="text-center text-muted">Sin datos en el rango seleccionado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{% url 'exportar_produccion_csv' %}?fecha_inicio={{ fecha_inicio }}&fecha_fin={{ fecha_fin }}"
+           class="btn btn-sm btn-outline-dark">⬇ Exportar Excel</a>
+    </div>
+</div>
+{% endif %}
+
+{% if ventas_total_soles is not None %}
+<div class="card shadow mb-4">
+    <div class="card-header bg-warning">💰 Ventas</div>
+    <div class="card-body">
+        <h4>Total: S/ {{ ventas_total_soles|floatformat:2 }}</h4>
+
+        <table class="table table-sm table-bordered">
+            <thead class="table-light">
+                <tr><th>Producto</th><th>Cantidad vendida</th></tr>
+            </thead>
+            <tbody>
+                {% for v in ventas_por_producto %}
+                <tr><td>{{ v.producto }}</td><td>{{ v.cantidad }}</td></tr>
+                {% empty %}
+                <tr><td colspan="2" class="text-center text-muted">Sin datos en el rango seleccionado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{% url 'exportar_ventas_csv' %}?fecha_inicio={{ fecha_inicio }}&fecha_fin={{ fecha_fin }}"
+           class="btn btn-sm btn-outline-dark">⬇ Exportar Excel</a>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
